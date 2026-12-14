@@ -44,6 +44,15 @@
     },
     {
       "pattern": "https://blogs.sap.com/"
+    },
+    {
+      "pattern": "https://wiki.one.int.sap/"
+    },
+    {
+      "pattern": "https://wiki.wdf.sap.corp"
+    },
+    {
+      "pattern": "https://sap.sharepoint.com/"
     }
   ],
   "replacementPatterns": [
