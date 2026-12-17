@@ -15,11 +15,6 @@ jobs:
       matrix:
         repository:
           - kyma
-          - nats-manager
-          - application-connector-manager
-          - keda-manager  
-          - community
-          - cloud-manager
           - docker-registry
           - busola
           - registry-proxy
