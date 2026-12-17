@@ -55,7 +55,7 @@ jobs:
       name: notifications
       deployment: false
     runs-on: ubuntu-latest
-    if: ${{ failure() }}
+    if: ${{ always() }}
     needs:
       - verify-links
     steps:
