@@ -15,12 +15,6 @@ jobs:
       matrix:
         repository:
           - kyma
-          - btp-manager
-          - istio
-          - serverless
-          - telemetry-manager
-          - eventing-manager
-          - api-gateway
           - nats-manager
           - application-connector-manager
           - keda-manager  
