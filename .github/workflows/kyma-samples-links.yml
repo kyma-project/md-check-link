@@ -57,6 +57,6 @@ jobs:
           errors: true
           payload-templated: true
           payload: |
-            repository: ${{ github.repository }},
-            workflow: ${{ github.workflow }},
+            repository: ${{ github.repository }}
+            workflow: ${{ github.workflow }}
             link: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}"
