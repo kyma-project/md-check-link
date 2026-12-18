@@ -1,5 +1,9 @@
 name: Verify markdown links in Kyma project
 
+permissions:
+  id-token: write
+  contents: read
+  
 on:
   workflow_dispatch:
   schedule:
@@ -44,3 +48,35 @@ jobs:
         run: |
           cd ${{matrix.repository}}
           node ../md-check-link.js -q -n 8 -c ../.mlc.config.json ./
+
+  slack-failed-notification:
+    name: Slack Notification
+    environment:
+      name: notifications
+      deployment: false
+    runs-on: ubuntu-latest
+    if: ${{ failure() && github.event_name == 'schedule' }}
+    needs:
+      - verify-links
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 #v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_GH_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_GH_SERVICE_ACCOUNT }}
+      - id: secrets
+        uses: google-github-actions/get-secretmanager-secrets@bc9c54b29fdffb8a47776820a7d26e77b379d262 #v3
+        with:
+          secrets: |-
+            slack-webhook:cp-k8s-kymatw-eu30-dev/SLACK_WEBHOOK_URL
+      - name: Notify
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          webhook: ${{ steps.secrets.outputs.slack-webhook }}
+          webhook-type: webhook-trigger
+          errors: true
+          payload-templated: true
+          payload: |
+            repository: ${{ github.repository }},
+            workflow: ${{ github.workflow }},
+            link: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}"
