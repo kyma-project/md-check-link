@@ -55,7 +55,7 @@ jobs:
       name: notifications
       deployment: false
     runs-on: ubuntu-latest
-    if: ${{ always() }}
+    if: ${{ failure() && github.event_name == 'schedule' }}
     needs:
       - verify-links
     steps:
