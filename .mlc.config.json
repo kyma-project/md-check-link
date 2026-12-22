@@ -53,6 +53,9 @@
     },
     {
       "pattern": "https://sap.sharepoint.com/"
+    },
+    {
+      "pattern": "https://www.sap.com/design-system/"
     }
   ],
   "replacementPatterns": [
