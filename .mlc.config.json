@@ -56,6 +56,9 @@
     },
     {
       "pattern": "https://www.sap.com/design-system/"
+    },
+    {
+      "pattern": "http://json-schema.org"
     }
   ],
   "replacementPatterns": [
